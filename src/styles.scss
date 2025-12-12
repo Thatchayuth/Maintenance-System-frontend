@@ -1,0 +1,516 @@
+/* Google Font - Kanit */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+/* Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   Global Styles
+   ===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Kanit', sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+/* Apply Kanit font to all elements */
+h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label, th, td, li {
+  font-family: 'Kanit', sans-serif;
+}
+
+/* =====================================================
+   Custom Utility Classes
+   ===================================================== */
+
+@layer components {
+  .card-shadow {
+    @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4;
+  }
+
+  .page-title {
+    @apply text-2xl md:text-3xl font-semibold text-gray-800 mb-4;
+  }
+}
+
+/* =====================================================
+   Bootstrap Customization
+   ===================================================== */
+
+/* Primary color override */
+:root {
+  --bs-primary: #1976d2;
+  --bs-primary-rgb: 25, 118, 210;
+  --bs-secondary: #6c757d;
+  --bs-success: #28a745;
+  --bs-danger: #dc3545;
+  --bs-warning: #ffc107;
+  --bs-info: #17a2b8;
+}
+
+/* Button styles */
+.btn {
+  font-family: 'Kanit', sans-serif;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+.btn-primary:hover {
+  background-color: #1565c0;
+  border-color: #1565c0;
+}
+
+.btn-outline-primary {
+  color: #1976d2;
+  border-color: #1976d2;
+}
+
+.btn-outline-primary:hover {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+/* Card styles */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Form styles */
+.form-control, .form-select {
+  font-family: 'Kanit', sans-serif;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 0.625rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+.form-control.is-invalid, .form-select.is-invalid {
+  border-color: #dc3545;
+}
+
+.form-control.is-invalid:focus, .form-select.is-invalid:focus {
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-label {
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.form-floating > label {
+  font-family: 'Kanit', sans-serif;
+}
+
+.input-group-text {
+  border-radius: 8px 0 0 8px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-right: none;
+}
+
+.input-group .form-control {
+  border-radius: 0 8px 8px 0;
+}
+
+.invalid-feedback {
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.875rem;
+}
+
+/* Table styles */
+.table {
+  font-family: 'Kanit', sans-serif;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  padding: 1rem 0.75rem;
+}
+
+.table tbody td {
+  padding: 0.875rem 0.75rem;
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Badge styles */
+.badge {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 500;
+  padding: 0.5em 0.75em;
+  border-radius: 6px;
+}
+
+/* Modal styles */
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  border-bottom: 1px solid #e9ecef;
+  padding: 1.25rem;
+}
+
+.modal-title {
+  font-family: 'Kanit', sans-serif;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 1.25rem;
+}
+
+/* Navbar styles */
+.navbar {
+  font-family: 'Kanit', sans-serif;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Alert styles */
+.alert {
+  font-family: 'Kanit', sans-serif;
+  border-radius: 8px;
+  border: none;
+}
+
+/* Dropdown styles */
+.dropdown-menu {
+  font-family: 'Kanit', sans-serif;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem;
+}
+
+.dropdown-item {
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-item.active, .dropdown-item:active {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+/* Pagination styles */
+.pagination {
+  font-family: 'Kanit', sans-serif;
+}
+
+.page-link {
+  border-radius: 6px;
+  margin: 0 2px;
+  border: none;
+  color: #495057;
+}
+
+.page-link:hover {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.page-item.active .page-link {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+/* Toast/Snackbar styles */
+.toast {
+  font-family: 'Kanit', sans-serif;
+  border-radius: 8px;
+}
+
+/* =====================================================
+   Scrollbar Styles
+   ===================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* =====================================================
+   Status Badge Colors
+   ===================================================== */
+
+.badge-status-open {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-status-in-progress {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.badge-status-completed {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.badge-status-canceled {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+/* =====================================================
+   Priority Badge Colors
+   ===================================================== */
+
+.badge-priority-low {
+  background-color: #f5f5f5;
+  color: #757575;
+}
+
+.badge-priority-medium {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-priority-high {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.badge-priority-critical {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+/* =====================================================
+   Sidebar Styles
+   ===================================================== */
+
+.sidebar {
+  background-color: #1e293b;
+  min-height: 100vh;
+  transition: width 0.3s ease;
+}
+
+.sidebar .nav-link {
+  color: #94a3b8;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin: 2px 8px;
+  transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar .nav-link.active {
+  background-color: #1976d2;
+  color: #fff;
+}
+
+.sidebar .nav-link i {
+  width: 24px;
+  text-align: center;
+  margin-right: 10px;
+}
+
+/* =====================================================
+   Loading Spinner
+   ===================================================== */
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* =====================================================
+   Responsive Utilities
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+}
+
+/* =====================================================
+   Icon Colors
+   ===================================================== */
+
+.text-primary { color: #1976d2 !important; }
+.text-success { color: #28a745 !important; }
+.text-danger { color: #dc3545 !important; }
+.text-warning { color: #ffc107 !important; }
+.text-info { color: #17a2b8 !important; }
+.text-muted { color: #6c757d !important; }
+
+.bg-primary { background-color: #1976d2 !important; }
+.bg-success { background-color: #28a745 !important; }
+.bg-danger { background-color: #dc3545 !important; }
+.bg-warning { background-color: #ffc107 !important; }
+.bg-info { background-color: #17a2b8 !important; }
+
+/* =====================================================
+   Custom Components
+   ===================================================== */
+
+/* Stats Card */
+.stats-card {
+  border-left: 4px solid;
+  transition: transform 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+}
+
+.stats-card.primary { border-left-color: #1976d2; }
+.stats-card.success { border-left-color: #28a745; }
+.stats-card.warning { border-left-color: #ffc107; }
+.stats-card.danger { border-left-color: #dc3545; }
+.stats-card.info { border-left-color: #17a2b8; }
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Avatar */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.avatar-sm { width: 32px; height: 32px; font-size: 0.875rem; }
+.avatar-lg { width: 56px; height: 56px; font-size: 1.25rem; }
+.avatar-xl { width: 80px; height: 80px; font-size: 1.5rem; }
+
+/* Floating Labels Enhancement */
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  color: #1976d2;
+}
+
+/* Action Buttons Group */
+.action-buttons .btn {
+  padding: 0.375rem 0.75rem;
+}
+
+.action-buttons .btn i {
+  font-size: 0.875rem;
+}
+
+/* Transition for all interactive elements */
+a, button, .btn, .card, .nav-link, .dropdown-item {
+  transition: all 0.2s ease;
+}
