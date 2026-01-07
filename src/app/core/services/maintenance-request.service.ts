@@ -13,6 +13,44 @@ import {
   Status,
 } from '../../models';
 
+export interface TvDashboardData {
+  todayStats: {
+    total: number;
+    open: number;
+    inProgress: number;
+    completed: number;
+    canceled: number;
+  };
+  pendingRequests: MaintenanceRequest[];
+  inProgressRequests: MaintenanceRequest[];
+  recentCompleted: MaintenanceRequest[];
+  technicianWorkload: {
+    technicianId: string;
+    technicianName: string;
+    inProgress: number;
+    completed: number;
+    open: number;
+  }[];
+  downtimeSummary: {
+    totalDowntimeMinutes: number;
+    averageResolutionMinutes: number;
+    requestsWithDowntime: {
+      id: string;
+      title: string;
+      machineName: string;
+      startTime: string;
+      endTime: string | null;
+      downtimeMinutes: number;
+    }[];
+  };
+  weeklyChart: {
+    date: string;
+    open: number;
+    completed: number;
+    canceled: number;
+  }[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -51,6 +89,10 @@ export class MaintenanceRequestService {
 
   getStats(): Observable<RequestStats> {
     return this.http.get<RequestStats>(`${this.apiUrl}/stats`);
+  }
+
+  getTvDashboard(): Observable<TvDashboardData> {
+    return this.http.get<TvDashboardData>(`${this.apiUrl}/tv-dashboard`);
   }
 
   create(data: CreateMaintenanceRequestDto): Observable<MaintenanceRequest> {

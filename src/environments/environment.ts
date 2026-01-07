@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:3000/api',
-  wsUrl: 'http://localhost:3000/maintenance',
+  apiUrl: 'http://192.168.8.67:3000/api',
+  wsUrl: 'http://192.168.8.67:3000/maintenance',
 };

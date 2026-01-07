@@ -87,6 +87,16 @@ import { Subscription } from 'rxjs';
               <i class="fas fa-cog me-3"></i>
               ตั้งค่าระบบ
             </a>
+
+            <div class="sidebar-divider border-top border-secondary my-2"></div>
+            
+            <a routerLink="/tv-dashboard" 
+               class="list-group-item list-group-item-action bg-dark text-light border-0"
+               target="_blank">
+              <i class="fas fa-tv me-3"></i>
+              TV Dashboard
+              <i class="fas fa-external-link-alt ms-2 small"></i>
+            </a>
           }
         </div>
       </div>

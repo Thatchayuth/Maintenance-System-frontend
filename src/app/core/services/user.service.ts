@@ -14,6 +14,12 @@ export interface ChangePasswordDto {
   newPassword: string;
 }
 
+export interface TechnicianWithWorkload extends User {
+  inProgressCount: number;
+  openCount: number;
+  totalAssigned: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -46,6 +52,10 @@ export class UserService {
 
   getTechnicians(): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/technicians`);
+  }
+
+  getTechniciansWithWorkload(): Observable<TechnicianWithWorkload[]> {
+    return this.http.get<TechnicianWithWorkload[]>(`${this.apiUrl}/technicians/workload`);
   }
 
   create(data: CreateUserDto): Observable<User> {

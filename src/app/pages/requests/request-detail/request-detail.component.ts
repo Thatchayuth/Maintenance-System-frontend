@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { MaintenanceRequestService, UserService, AuthService, WebsocketService, NotificationService } from '../../../core/services';
+import { TechnicianWithWorkload } from '../../../core/services/user.service';
 import { MaintenanceRequest, User, Status, Priority, Role } from '../../../models';
 
 @Component({
@@ -167,15 +168,42 @@ import { MaintenanceRequest, User, Status, Priority, Role } from '../../../model
                   <h5 class="card-title mb-0">Admin Actions</h5>
                 </div>
                 <div class="card-body">
+                  <!-- Recommended Technician -->
+                  @if (technicians().length > 0) {
+                    <div class="alert alert-success d-flex align-items-center mb-3 py-2">
+                      <i class="fas fa-lightbulb me-2"></i>
+                      <small>
+                        <strong>Recommended:</strong> {{ technicians()[0].fullName }} 
+                        <span class="badge bg-info ms-1">{{ technicians()[0].inProgressCount + technicians()[0].openCount }} tasks</span>
+                      </small>
+                    </div>
+                  }
+                  
                   <!-- Assign Technician -->
-                  <div class="mb-0">
+                  <div class="mb-3">
                     <label class="form-label">Assign Technician</label>
-                    <select class="form-select" [(ngModel)]="selectedTechnicianId" (change)="assignTechnician()">
+                    <select class="form-select" [(ngModel)]="selectedTechnicianId" 
+                            (ngModelChange)="onTechnicianChange($event)"
+                            [disabled]="request()?.status === 'COMPLETED' || request()?.status === 'CANCELED'">
                       <option [ngValue]="null">Select technician...</option>
-                      @for (tech of technicians(); track tech.id) {
-                        <option [ngValue]="tech.id">{{ tech.fullName }}</option>
+                      @for (tech of technicians(); track tech.id; let i = $index) {
+                        <option [ngValue]="tech.id">
+                          {{ tech.fullName }} - In Progress: {{ tech.inProgressCount }}, Open: {{ tech.openCount }}
+                          {{ i === 0 ? ' ⭐' : '' }}
+                        </option>
                       }
                     </select>
+                    @if (request()?.status === 'COMPLETED' || request()?.status === 'CANCELED') {
+                      <small class="text-muted mt-1 d-block">
+                        <i class="fas fa-lock me-1"></i>Cannot change technician for {{ formatStatus(request()?.status) }} requests
+                      </small>
+                    }
+                  </div>
+
+                  <!-- Workload Info -->
+                  <div class="small text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Technicians sorted by workload (least first)
                   </div>
                 </div>
               </div>
@@ -209,7 +237,7 @@ import { MaintenanceRequest, User, Status, Priority, Role } from '../../../model
 })
 export class RequestDetailComponent implements OnInit, OnDestroy {
   request = signal<MaintenanceRequest | null>(null);
-  technicians = signal<User[]>([]);
+  technicians = signal<TechnicianWithWorkload[]>([]);
   isLoading = signal(true);
   
   selectedTechnicianId: string | null = null;
@@ -265,19 +293,46 @@ export class RequestDetailComponent implements OnInit, OnDestroy {
   }
 
   loadTechnicians(): void {
-    this.userService.getTechnicians().subscribe({
+    this.userService.getTechniciansWithWorkload().subscribe({
       next: (data) => this.technicians.set(data),
     });
   }
 
-  assignTechnician(): void {
-    if (!this.selectedTechnicianId || !this.request()) return;
+  onTechnicianChange(newTechnicianId: string | null): void {
+    console.log('Technician changed to:', newTechnicianId);
+    if (!newTechnicianId || !this.request()) {
+      return;
+    }
+    
+    // Only call API if technician actually changed
+    const currentAssigned = this.request()?.assignedTo;
+    if (newTechnicianId === currentAssigned) {
+      console.log('Same technician, skipping API call');
+      return;
+    }
+    
+    this.assignTechnician();
+  }
 
+  assignTechnician(): void {
+    console.log('assignTechnician called', this.selectedTechnicianId);
+    if (!this.selectedTechnicianId || !this.request()) {
+      console.log('Early return - no technician or request');
+      return;
+    }
+
+    console.log('Calling API to assign technician:', this.selectedTechnicianId);
     this.requestService.assignTechnician(this.request()!.id, this.selectedTechnicianId).subscribe({
       next: (data) => {
+        console.log('Assignment successful:', data);
         this.request.set(data);
+        this.loadTechnicians(); // Reload to update workload counts
         this.NotificationService.success('Technician assigned successfully');
       },
+      error: (err) => {
+        console.error('Assignment failed:', err);
+        this.NotificationService.error('Failed to assign technician');
+      }
     });
   }
 

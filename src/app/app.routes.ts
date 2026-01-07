@@ -29,6 +29,11 @@ export const routes: Routes = [
     canActivate: [guestGuard],
   },
   {
+    path: 'tv-dashboard',
+    loadComponent: () => import('./pages/tv-dashboard/tv-dashboard.component').then(m => m.TvDashboardComponent),
+    // No auth required - public TV display
+  },
+  {
     path: '',
     loadComponent: () => import('./layouts/main-layout/main-layout.component').then(m => m.MainLayoutComponent),
     canActivate: [authGuard],

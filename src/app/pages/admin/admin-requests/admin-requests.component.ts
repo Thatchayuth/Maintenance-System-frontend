@@ -7,7 +7,7 @@ import { Subject, forkJoin } from 'rxjs';
 import { takeUntil, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { MaintenanceRequestService } from '../../../core/services/maintenance-request.service';
-import { UserService } from '../../../core/services/user.service';
+import { UserService, TechnicianWithWorkload } from '../../../core/services/user.service';
 import { MachineService } from '../../../core/services/machine.service';
 import {
   MaintenanceRequest,
@@ -409,14 +409,58 @@ import { Machine } from '../../../models/machine.model';
         <p class="mb-3">
           Assign a technician to: <strong>{{ selectedRequest.title }}</strong>
         </p>
+        
+        <!-- Recommended Technician -->
+        <div class="alert alert-success d-flex align-items-center mb-3" *ngIf="technicians.length > 0">
+          <i class="fas fa-lightbulb me-2"></i>
+          <div>
+            <strong>Recommended:</strong> {{ technicians[0].fullName }} 
+            <span class="badge bg-info ms-1">{{ technicians[0].inProgressCount + technicians[0].openCount }} tasks</span>
+          </div>
+        </div>
+
         <div class="mb-3">
           <label class="form-label">Select Technician</label>
           <select class="form-select" [(ngModel)]="selectedTechnicianId">
             <option value="">-- Select Technician --</option>
-            <option *ngFor="let tech of technicians" [value]="tech.id">
-              {{ tech.fullName }} ({{ tech.email }})
+            <option *ngFor="let tech of technicians; let i = index" [value]="tech.id">
+              {{ tech.fullName }} 
+              - In Progress: {{ tech.inProgressCount }}, Open: {{ tech.openCount }}
+              <span *ngIf="i === 0"> ⭐ Recommended</span>
             </option>
           </select>
+        </div>
+
+        <!-- Workload Table -->
+        <div class="table-responsive mt-3">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Technician</th>
+                <th class="text-center">In Progress</th>
+                <th class="text-center">Open</th>
+                <th class="text-center">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tech of technicians; let i = index" 
+                  [class.table-success]="i === 0"
+                  [class.cursor-pointer]="true"
+                  (click)="selectedTechnicianId = tech.id">
+                <td>
+                  {{ tech.fullName }}
+                  <span *ngIf="i === 0" class="badge bg-success ms-1">Recommended</span>
+                </td>
+                <td class="text-center">
+                  <span class="badge bg-info">{{ tech.inProgressCount }}</span>
+                </td>
+                <td class="text-center">
+                  <span class="badge bg-warning text-dark">{{ tech.openCount }}</span>
+                </td>
+                <td class="text-center">{{ tech.totalAssigned }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="modal-footer">
@@ -559,7 +603,7 @@ export class AdminRequestsComponent implements OnInit, OnDestroy {
   requests: MaintenanceRequest[] = [];
   allRequests: MaintenanceRequest[] = [];
   machines: Machine[] = [];
-  technicians: User[] = [];
+  technicians: TechnicianWithWorkload[] = [];
   requestLogs: MaintenanceLog[] = [];
 
   // Pagination
@@ -616,7 +660,7 @@ export class AdminRequestsComponent implements OnInit, OnDestroy {
     this.loading = true;
     forkJoin({
       machines: this.machineService.getAll(),
-      technicians: this.userService.getTechnicians(),
+      technicians: this.userService.getTechniciansWithWorkload(),
     })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
