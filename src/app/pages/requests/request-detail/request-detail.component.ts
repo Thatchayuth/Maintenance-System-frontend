@@ -217,7 +217,7 @@ import { MaintenanceRequest, User, Status, Priority, Role } from '../../../model
                   <h5 class="card-title mb-0">Update Status</h5>
                 </div>
                 <div class="card-body">
-                  <div class="mb-0">
+                  <div class="mb-3">
                     <label class="form-label">New Status</label>
                     <select class="form-select" [(ngModel)]="selectedStatus" (change)="updateStatus()">
                       <option value="OPEN">Open</option>
@@ -226,6 +226,27 @@ import { MaintenanceRequest, User, Status, Priority, Role } from '../../../model
                       <option value="CANCELED">Canceled</option>
                     </select>
                   </div>
+
+                  @if (selectedStatus === 'COMPLETED') {
+                    <div class="mb-0">
+                      <label class="form-label">
+                        <i class="fas fa-calendar-check me-1"></i>
+                        Completion Date
+                      </label>
+                      <input 
+                        type="date" 
+                        class="form-control" 
+                        [(ngModel)]="completionDate"
+                        [max]="getTodayDate()"
+                        [min]="getRequestCreatedDate()"
+                        (change)="updateStatus()"
+                      />
+                      <small class="text-muted d-block mt-1">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Select actual completion date for accurate downtime calculation
+                      </small>
+                    </div>
+                  }
                 </div>
               </div>
             }
@@ -242,6 +263,7 @@ export class RequestDetailComponent implements OnInit, OnDestroy {
   
   selectedTechnicianId: string | null = null;
   selectedStatus: Status | null = null;
+  completionDate: string = '';
   
   private subscriptions: Subscription[] = [];
 
@@ -283,6 +305,7 @@ export class RequestDetailComponent implements OnInit, OnDestroy {
         this.request.set(data);
         this.selectedTechnicianId = data.assignedTo || null;
         this.selectedStatus = data.status;
+        this.completionDate = new Date().toISOString().split('T')[0]; // Set default to today
         this.isLoading.set(false);
       },
       error: () => {
@@ -339,7 +362,17 @@ export class RequestDetailComponent implements OnInit, OnDestroy {
   updateStatus(): void {
     if (!this.selectedStatus || !this.request()) return;
 
-    this.requestService.updateStatus(this.request()!.id, this.selectedStatus).subscribe({
+    // If changing to COMPLETED, send the completion date
+    const completionDateTime = this.selectedStatus === Status.COMPLETED && this.completionDate
+      ? new Date(this.completionDate).toISOString()
+      : undefined;
+
+    this.requestService.updateStatus(
+      this.request()!.id, 
+      this.selectedStatus,
+      undefined,
+      completionDateTime
+    ).subscribe({
       next: (data) => {
         this.request.set(data);
         this.NotificationService.success('Status updated successfully');
@@ -376,5 +409,15 @@ export class RequestDetailComponent implements OnInit, OnDestroy {
 
   formatStatus(status: Status | undefined): string {
     return status?.replace('_', ' ') || '';
+  }
+
+  getTodayDate(): string {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  getRequestCreatedDate(): string {
+    const createdAt = this.request()?.createdAt;
+    if (!createdAt) return '';
+    return new Date(createdAt).toISOString().split('T')[0];
   }
 }

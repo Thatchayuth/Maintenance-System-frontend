@@ -107,8 +107,11 @@ export class MaintenanceRequestService {
     return this.http.patch<MaintenanceRequest>(`${this.apiUrl}/${id}/assign`, { technicianId });
   }
 
-  updateStatus(id: string, status: Status, message?: string): Observable<MaintenanceRequest> {
-    return this.http.patch<MaintenanceRequest>(`${this.apiUrl}/${id}/status`, { status, message });
+  updateStatus(id: string, status: Status, message?: string, completionDate?: string): Observable<MaintenanceRequest> {
+    const body: any = { status };
+    if (message) body.message = message;
+    if (completionDate) body.completionDate = completionDate;
+    return this.http.patch<MaintenanceRequest>(`${this.apiUrl}/${id}/status`, body);
   }
 
   delete(id: string): Observable<void> {
